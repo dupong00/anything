@@ -13,4 +13,7 @@ public interface VoteOptionRepository extends JpaRepository<VoteOption, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT v FROM VoteOption v WHERE v.ballotBox.id = :ballotBoxId AND v.menuId = :menuId")
     Optional<VoteOption> findByBallotBox_IdAndMenuId(Long ballotBoxId, Long menuId);
+
+    @Query("select v from VoteOption v where v.ballotBox.id = :ballotBoxId and v.menuId = :menuId")
+    Optional<VoteOption> findForTestByBallotBoxIdAndMenuId(Long ballotBoxId, Long menuId);
 }
